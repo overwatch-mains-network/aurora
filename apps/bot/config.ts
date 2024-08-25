@@ -1,6 +1,6 @@
 const config = {
 	// Activates dev mode, which will only sync commands to the dev guild and will log debug logs
-	dev: Bun.env.NODE_ENV === 'development' ?? false,
+	dev: Bun.env.NODE_ENV === 'development',
 	// Main guild is currently unused, while the dev guild is used for syncing commands just with the guild
 	guilds: {
 		main: '884046271176912917',

@@ -3,8 +3,6 @@ import type {
 	CommandInteraction,
 	AutocompleteInteraction,
 	ModalSubmitInteraction,
-	ContextMenuCommandInteraction,
-	MessageContextMenuCommandInteraction,
 } from 'discord.js';
 import type { StructurePredicate } from '../util/loaders.ts';
 

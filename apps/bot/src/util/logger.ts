@@ -12,9 +12,8 @@ export const logger: Logger<ILogObj> = new Logger({
 });
 logger.attachTransport(async (logObj) => {
 	writer.ref();
-	// eslint-disable-next-line @typescript-eslint/no-base-to-string
 	writer.write(
-		`${logObj._meta.date.toUTCString()} | ${logObj._meta.logLevelName} | ${
+		`${logObj["_meta"].date.toUTCString()} | ${logObj["_meta"].logLevelName} | ${
 			// eslint-disable-next-line @typescript-eslint/no-base-to-string
 			logObj['0']
 		}\n`,

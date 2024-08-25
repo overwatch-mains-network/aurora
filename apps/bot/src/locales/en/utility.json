@@ -17,5 +17,23 @@
 			}
 		},
 		"response": "Successfully changed the language to `{{language}}`"
-	}
+	},
+    "embed": {
+        "name": "embed",
+        "description": "Sends an embed into the channel based on OWMN's Design",
+        "options": {
+            "type": {
+                "name": "type",
+                "description": "The type of embed to send (rules, owmn server, ...)"
+            },
+            "hero": {
+                "name": "hero",
+                "description": "The design to chose from. Contact @pukima, and he creates designs for your owmn server."
+            }
+        }
+    },
+    "setup": {
+        "name": "setup",
+        "description": "Overrides the default hero, so you don't have to select the hero in other commands"
+    }
 }

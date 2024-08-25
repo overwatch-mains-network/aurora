@@ -21,7 +21,7 @@ export type EmbedOptions = {
 };
 
 export const HeroConfig = z.object({
-	background: z.string().regex(/^#(?:[\dA-F]{3}){1,2}$/),
+	background: z.number(),
 	customAssets: z.optional(
 		z.object({
 			embeds: z.optional(
@@ -40,11 +40,12 @@ export const HeroConfig = z.object({
 					roles: z.optional(z.string().url()),
 					owmn: z.optional(z.string().url()),
 					masterdoc: z.optional(z.string().url()),
+					banner: z.optional(z.string().url()),
 				}),
 			),
 		}),
 	),
-	foreground: z.string().regex(/^#(?:[\dA-F]{3}){1,2}$/),
-	guildId: z.string(),
+	foreground: z.number(),
+	guildId: z.array(z.string()),
 	name: HeroSchema,
 });

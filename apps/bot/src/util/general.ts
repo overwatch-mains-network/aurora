@@ -1,7 +1,6 @@
 import { EmbedBuilder, Locale } from 'discord.js';
 import config from '../../config.ts';
 import type { EmbedOptions } from '../@types/general';
-import prisma from '../database.ts';
 import i18next from '../i18n.ts';
 
 export function createEmbed({
@@ -16,10 +15,10 @@ export function createEmbed({
 	timestamp,
 	title,
 }: EmbedOptions) {
-	const embedTitle = emoji ? `### ${emoji} ${title ?? ''}` : '### ' + title;
+	const embedTitle = emoji ? `### ${emoji} ${title ?? ''}` : title ? '### ' + title : '';
 	const embed = new EmbedBuilder().setColor(typeof color === 'string' ? config.colors[color] : color);
 
-	if (embedTitle || description) embed.setDescription(embedTitle + '\n' + description ?? '');
+	if (embedTitle || description) embed.setDescription(embedTitle + (description ? '\n' + description : ''));
 	if (fields) embed.setFields(fields);
 	if (thumbnail) embed.setThumbnail(thumbnail);
 	if (image) embed.setImage(image);
@@ -30,31 +29,21 @@ export function createEmbed({
 	return embed;
 }
 
-export async function getColor(guildId: string | null) {
-	let color = config.colors.primary;
-	if (guildId) {
-		const guild = await prisma.guild.findFirst({ where: { id: guildId } });
-		if (guild?.color) color = guild.color;
-	}
-
-	return color;
-}
-
 export async function getLanguage(guildId: string | null, userId?: string, prioritizeGuild = false) {
-	let language = 'en';
-	let guildAvailable = false;
-	if (guildId) {
-		const guild = await prisma.guild.findFirst({ where: { id: guildId } });
-		if (guild?.language) language = guild.language;
-		if (guild?.language && prioritizeGuild) guildAvailable = true;
-	}
+	// let language = 'en';
+	// let guildAvailable = false;
+	// if (guildId) {
+	// 	const guild = await prisma.guild.findFirst({ where: { id: guildId } });
+	// 	if (guild?.language) language = guild.language;
+	// 	if (guild?.language && prioritizeGuild) guildAvailable = true;
+	// }
 
-	if (userId && !guildAvailable) {
-		const user = await prisma.user.findFirst({ where: { id: userId } });
-		if (user?.language) language = user.language;
-	}
+	// if (userId && !guildAvailable) {
+	// 	const user = await prisma.user.findFirst({ where: { id: userId } });
+	// 	if (user?.language) language = user.language;
+	// }
 
-	return language;
+	return 'en';
 }
 
 export function slashCommandTranslator(key: string, ns: string) {
