@@ -7,8 +7,8 @@ await i18next.use(FsBackend).init<FsBackendOptions>({
 	fallbackLng: 'en',
 	returnEmptyString: false,
 	backend: {
-		loadPath: import.meta.dir + '/locales/{{lng}}/{{ns}}.json'
-	}
+		loadPath: import.meta.dir + '/locales/{{lng}}/{{ns}}.json',
+	},
 });
 
 // TODO: Replace with Bun Glob

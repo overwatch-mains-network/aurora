@@ -4,7 +4,7 @@ import { z } from 'zod';
 const zodEnv = z.object({
 	DISCORD_TOKEN: z.string(),
 	APPLICATION_ID: z.string(),
-	DATABASE_URL: z.string()
+	DATABASE_URL: z.string(),
 });
 
 declare global {

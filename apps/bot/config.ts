@@ -4,7 +4,7 @@ const config = {
 	// Main guild is currently unused, while the dev guild is used for syncing commands just with the guild
 	guilds: {
 		main: '884046271176912917',
-		dev: '884046271176912917'
+		dev: '884046271176912917',
 	},
 	// The devs of the bot, used for dev only commands. Input the IDs of the devs here in a string.
 	devs: ['751092600890458203'],
@@ -13,7 +13,7 @@ const config = {
 		accent: 0x5bd79d,
 		green: 0x40b056,
 		yellow: 0xf0e34c,
-		red: 0xea4d4d
+		red: 0xea4d4d,
 	},
 	emojis: {
 		ping: '🏓',
@@ -23,11 +23,11 @@ const config = {
 			first: '⏮️',
 			previous: '◀️',
 			next: '▶️',
-			last: '⏭️'
-		}
+			last: '⏭️',
+		},
 	} as const,
 	// It's recommended to store API URLs in here, so you can easily change them later
-	apis: {}
+	apis: {},
 };
 
 export default config;

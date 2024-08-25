@@ -3,6 +3,7 @@
 This is a template for creating a Discord bot using TypeScript and the Bun framework. Please note that the documentation isn't really written yet and you should come with some technical knowledge about the tech used here or at least know how to read their documentations.
 
 ## Prerequisites
+
 - [Bun](https://bun.sh)
 - A database compatible with [Prisma](https://prisma.io). The schema file is currently set for [PostgreSQL](https://www.postgresql.org/).
 
@@ -14,12 +15,15 @@ This is a template for creating a Discord bot using TypeScript and the Bun frame
 4. If you want automatic uploads and downloads to Crowdin, check out `.github/workflows/crowdin.yml`!
 
 ## Database
+
 You can just import `prisma` from `src/database.ts` to get access to the fully typesafe database.
 
 ## Translation
-Import `i18next` from `src/i18n.ts` to get an i18next object that is already fully equipped with all the translations in `src/locales`. It's recommended to use the *i18n Ally* extension by Lokalise for a nice integration into VS Code, in order to check if your translations exist.
+
+Import `i18next` from `src/i18n.ts` to get an i18next object that is already fully equipped with all the translations in `src/locales`. It's recommended to use the _i18n Ally_ extension by Lokalise for a nice integration into VS Code, in order to check if your translations exist.
 
 ## Scripts
+
 You can run these scripts by using `bun run ` as a prefix.
 
 `commit`: Commit your changes using commitizen
@@ -40,6 +44,7 @@ You can run these scripts by using `bun run ` as a prefix.
 - Consistency using custom helpers and a robust configuration system.
 
 ## To-Do
+
 - [ ] Better logging
 - [ ] Documentation for a foolproof setup
 
