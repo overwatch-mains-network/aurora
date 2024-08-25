@@ -1,0 +1,4 @@
+{
+	"extends": ["@aurora/tsconfig/bun"],
+	"include": ["src"]
+}
