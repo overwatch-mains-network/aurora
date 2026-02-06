@@ -1,16 +1,23 @@
 {
-    "name": "@owmn/aurora",
-    "main": "src/index.js",
-    "dependencies": {
-        "@sapphire/discord.js-utilities": "^7.3.3",
-        "@sapphire/framework": "^5.5.0",
-        "discord.js": "14.x"
-    },
-    "scripts": {
-        "start": "bun run src/index.ts",
-        "dev": "bun run --hot src/index.ts"
-    },
-    "devDependencies": {
-        "@sapphire/ts-config": "^5.0.3"
-    }
+  "name": "@owmn/aurora",
+  "main": "src/index.js",
+  "type": "module",
+  "dependencies": {
+    "@sapphire/discord.js-utilities": "^7.3.3",
+    "@sapphire/framework": "^5.5.0",
+    "discord.js": "^14.25.1"
+  },
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun run --hot src/index.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@sapphire/ts-config": "^5.0.3",
+    "@stylistic/eslint-plugin": "^5.7.1",
+    "eslint": "^9.39.2",
+    "eslint-plugin-license-header": "^0.8.0",
+    "jiti": "^2.6.1",
+    "typescript-eslint": "^8.54.0"
+  }
 }

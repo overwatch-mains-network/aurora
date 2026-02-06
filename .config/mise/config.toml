@@ -1,0 +1,23 @@
+[settings]
+experimental = true
+lockfile = true
+
+[tools]
+bun = "1.3.8"
+typos = "latest"
+jq = "latest"
+
+[hooks]
+postinstall = [
+    "printf '#!/usr/bin/env bash\n$(which mise) task run _precommit' > .git/hooks/pre-commit",
+    "chmod +x .git/hooks/pre-commit",
+]
+
+[tasks._precommit]
+hide = true
+run = ["typos -c .config/typos/config.toml"]
+
+
+# Todo, uncomment once docker is setup
+# [shell_alias]
+# psql = "docker compose exec -it postgres psql -U <TODO>"
