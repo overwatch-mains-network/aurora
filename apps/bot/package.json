@@ -1,0 +1,16 @@
+{
+    "name": "@owmn/aurora",
+    "main": "src/index.js",
+    "dependencies": {
+        "@sapphire/discord.js-utilities": "^7.3.3",
+        "@sapphire/framework": "^5.5.0",
+        "discord.js": "14.x"
+    },
+    "scripts": {
+        "start": "bun run src/index.ts",
+        "dev": "bun run --hot src/index.ts"
+    },
+    "devDependencies": {
+        "@sapphire/ts-config": "^5.0.3"
+    }
+}

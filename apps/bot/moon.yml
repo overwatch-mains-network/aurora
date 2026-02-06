@@ -1,0 +1,4 @@
+id: bot
+tasks:
+  dev:
+    command: "bun run dev"
