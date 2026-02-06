@@ -1,14 +1,16 @@
-import { SapphireClient, ApplicationCommandRegistries } from '@sapphire/framework';
-import { GatewayIntentBits } from 'discord.js';
+import { ApplicationCommandRegistries, SapphireClient } from '@sapphire/framework'
+import { GatewayIntentBits } from 'discord.js'
+import { validateEnv } from './utils/validateEnv.ts'
+
+validateEnv()
 
 const client = new SapphireClient({
-    intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
-});
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+  ],
+})
 
-ApplicationCommandRegistries.setDefaultGuildIds(['884046271176912917']);
+ApplicationCommandRegistries.setDefaultGuildIds([])
 
-async function main() {
-    await client.login(Bun.env.DISCORD_TOKEN);
-}
-
-void main();
+await client.login()

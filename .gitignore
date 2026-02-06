@@ -5,3 +5,5 @@
 
 # dependencies
 node_modules
+.config/mise/config.local.toml
+.config/mise/config.*.local.toml
